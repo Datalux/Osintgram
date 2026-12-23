@@ -114,7 +114,7 @@ def _parse_docstring(fn) -> tuple:
     return " ".join(summary.split()), param_docs
 
 
-def tool_specs() -> list:
+def tool_specs(unsupported_choices: Optional[dict] = None) -> list:
     """Describe every tool and its parameters for the web UI's manual ("Base")
     mode, where the user picks commands and sets their parameters directly
     instead of letting the model choose.
@@ -123,7 +123,11 @@ def tool_specs() -> list:
     docstring), so both modes always expose the same commands with the same
     parameters and defaults. The closures only touch `service` when actually
     called, so building them against None just to introspect them is safe.
+
+    `unsupported_choices` ({(command, parameter): {choice, ...}}) leaves out
+    what the active backend can't do, so the form never offers it.
     """
+    unsupported_choices = unsupported_choices or {}
     specs = []
     for fn in build_tools(None):
         description, param_docs = _parse_docstring(fn)
@@ -138,7 +142,8 @@ def tool_specs() -> list:
             # A Literal[...] annotation becomes a fixed set of choices, so the
             # Base-mode form can render a dropdown instead of a free-text box.
             if typing.get_origin(param.annotation) is Literal:
-                spec["choices"] = list(typing.get_args(param.annotation))
+                hidden = unsupported_choices.get((fn.__name__, name), ())
+                spec["choices"] = [c for c in typing.get_args(param.annotation) if c not in hidden]
             params.append(spec)
         specs.append({
             "name": fn.__name__,
@@ -468,7 +473,7 @@ def build_tools(service: OsintgramService) -> list:
     def get_suggested_profiles() -> str:
         """List the accounts Instagram suggests as related to the target
         ("Suggested for you") - often reveals the target's real circle or
-        alternate accounts. HikerAPI backend only."""
+        alternate accounts. Not available on the instagrapi backend."""
         return _call(service.get_suggested_profiles)
 
     def compare_with(other_username: str = "", scope: Literal["both", "followers", "followings"] = "both",

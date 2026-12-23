@@ -95,7 +95,8 @@ You need a data backend. The page opens on a panel where you can paste a
 [HikerAPI](https://hikerapi.com) key directly — it's verified before it's
 accepted, and can be saved for next time. (A free
 [instagrapi](https://github.com/subzeroid/instagrapi) login works too, using an
-Instagram account of your own — see the guide for the trade-offs.)
+Instagram account of your own — see the guide for the trade-offs, and for the
+community-contributed [herascrape](https://herascrape.com) backend.)
 
 For AI mode, run a local tool-calling model via **LM Studio** (OpenAI-compatible local server) or **Ollama**:
 - **LM Studio**: Start Local Server on `http://127.0.0.1:1234/v1` with a tool-capable model (e.g. `qwen2.5-7b-instruct`, `qwen3.5-4b`).
@@ -119,7 +120,7 @@ never inside the image. AI mode reaches an Ollama running on your host.
 
 ### 📖 [Read the full guide → `doc/web-ui.md`](doc/web-ui.md)
 
-Setup for both backends, every command with its parameters and cost, how to
+Setup for every backend, every command with its parameters and cost, how to
 keep spending down, exporting and sharing results, all configuration options,
 and troubleshooting.
 

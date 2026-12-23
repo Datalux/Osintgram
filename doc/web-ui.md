@@ -34,7 +34,7 @@ your computer is the request to the Instagram data backend.
 | | Needed for | Notes |
 |---|---|---|
 | Python 3.10+ with `requirements.txt` | everything | the floor FastAPI and uvicorn require |
-| A **data backend** | everything | HikerAPI key (paid, recommended) or an instagrapi login — see [Setup](#22-choose-a-data-backend) |
+| A **data backend** | everything | HikerAPI key (paid, recommended), an instagrapi login, or a herascrape key — see [Setup](#22-choose-a-data-backend) |
 | **Local AI backend** (LM Studio / Ollama) | AI mode only | Base mode works without it |
 | A browser | everything | any modern one |
 
@@ -53,7 +53,7 @@ pip install -r requirements.txt
 
 ### 2.2 Choose a data backend
 
-Instagram data comes through one of two interchangeable backends.
+Instagram data comes through one of three interchangeable backends.
 
 **HikerAPI** (recommended) is a paid third-party service. It's the default,
 it needs no Instagram account of yours, and it supports every command.
@@ -106,10 +106,30 @@ the account you use, so **use a secondary account, never your main one**.
 The web app never attempts an interactive login itself: if the session expires
 or Instagram challenges it, re-run the script.
 
-Both backends run every command except **"Suggested profiles"** and
-**"Account info"**, which have no instagrapi equivalent and say so
-instead of returning an empty result. "Profile info" works on both, though
+HikerAPI runs every command. instagrapi runs all of them except **"Suggested
+profiles"** and **"Account info"**, which have no equivalent there and say so
+instead of returning an empty result. "Profile info" works on every backend, though
 instagrapi exposes a slightly smaller field set.
+
+**herascrape** (paid, community-contributed) is a third-party API, contributed
+and maintained by its operator, [herascrape](https://herascrape.com). It needs
+no Instagram account of yours, and it is used only when you ask for it:
+
+```bash
+export INSTAGRAM_BACKEND=herascrape
+export HERASCRAPE_API_KEY=your_key_here
+```
+
+In Docker, add both to the `environment:` list in `docker-compose.yml`.
+
+- **What leaves your machine:** the usernames, hashtags, places and post ids you
+  search are sent to `api.herascrape.com`. See its
+  [privacy policy](https://herascrape.com/legal/privacy).
+- **What it covers:** every command. Two inputs don't work: "Hashtag search" has
+  only the "Most popular" sort (Instagram removed the recent tab), and "Post
+  comments" can't follow a `/share/...` short link.
+- **What the page doesn't show:** the HikerAPI key panel and the credit in the
+  title bar are hidden. Check your balance on the herascrape site.
 
 ### 2.3 Set up a local model (AI mode only)
 
@@ -294,7 +314,7 @@ both modes.
 |---|---|---|
 | **Followers** / **Following** | The accounts, with id, username, full name | `limit` (200) |
 | **Bot & anomaly audit** | Sample followers to calculate audience authenticity indicator score and detect probable bots or inactive accounts | `limit` (200) |
-| **Suggested profiles** | Accounts Instagram suggests as related — often the real circle or alternate accounts (HikerAPI only) | |
+| **Suggested profiles** | Accounts Instagram suggests as related — often the real circle or alternate accounts (not on instagrapi) | |
 | **Compare profiles** | Connections in common with another account: who follows both, who both follow | `other_username`, `scope` (`both`/`followers`/`followings`), `limit` (500) |
 | **Who tagged** | Accounts that tagged the target in their own posts | `limit` |
 | **Tagged posts** | Full details of posts where the target was tagged: author, caption, photo/video, location, likes and co-tagged accounts | `limit` |
@@ -360,9 +380,10 @@ without a username in front, and with or without trailing parameters such as
 `?igsh=...`), its shortcode (the part after `/p/` or `/reel/` in the URL), or a
 raw id you already have from an earlier result (e.g. a post preview's `"id"`
 field). The shortcode is the post's id written in base 64, so it is decoded
-locally: resolving it costs no request, on either backend. The one exception
+locally: resolving it costs no request, on any backend. The one exception
 is a `/share/...` short link, which only Instagram can follow: that costs one
-request on HikerAPI. If one fails, paste the post's own URL instead.
+request on HikerAPI, and doesn't work on herascrape. If one fails, paste the
+post's own URL instead.
 
 ---
 
@@ -550,11 +571,12 @@ All optional; everything has a working default.
 | Variable | Default | What it does |
 |---|---|---|
 | `HIKERAPI_TOKEN` | — | HikerAPI key. Wins over the UI and the config file |
-| `INSTAGRAM_BACKEND` | auto | Force `hikerapi` or `instagrapi` |
+| `INSTAGRAM_BACKEND` | auto | Force `hikerapi`, `instagrapi` or `herascrape` |
 | `INSTAGRAM_USERNAME` / `INSTAGRAM_PASSWORD` | — | instagrapi credentials |
+| `HERASCRAPE_API_KEY` | — | herascrape key, read only with `INSTAGRAM_BACKEND=herascrape` |
 
 Auto-selection prefers HikerAPI when a key is configured, and falls back to
-instagrapi when a saved session exists.
+instagrapi when a saved session exists. herascrape is never auto-selected.
 
 ### Cost and reliability
 
@@ -632,7 +654,7 @@ or the model doesn't support tool calling. Base mode works meanwhile.
 note in [What you can ask for](#content).
 
 **"Suggested profiles" / "Account info" refuse to run** — you're on the
-instagrapi backend; these two are HikerAPI only.
+instagrapi backend, which has no equivalent for these two.
 
 **A private profile** — most commands need a public one and say so explicitly
 rather than returning nothing.

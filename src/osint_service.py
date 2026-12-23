@@ -231,7 +231,7 @@ class _CountingApiProxy:
         self.on_call = None
         # Optional per-raw-call cache, set by the caller (src/web/app.py)
         # after construction - None/ttl<=0 means disabled. Keyed on
-        # (method_name, args, kwargs), so it's shared across every
+        # (client class, method_name, args, kwargs), so it's shared across every
         # OsintgramService/target built during the process lifetime: the
         # same user_by_id_v2(pk) lookup triggered by two different tools, or
         # even two different target accounts scanning overlapping follower
@@ -266,7 +266,8 @@ class _CountingApiProxy:
         def _counted(*args, **kwargs):
             cache_key = None
             if self.cache_store is not None and self.cache_ttl_seconds > 0:
-                cache_key = (name, args, tuple(sorted(kwargs.items())))
+                # Per backend: one backend's page cursors mean nothing to another.
+                cache_key = (type(self._wrapped).__name__, name, args, tuple(sorted(kwargs.items())))
                 cached = self.cache_store.get(cache_key)
                 if cached is not None and time.time() < cached[0]:
                     if self.on_call:
@@ -372,7 +373,7 @@ class OsintgramService:
     def backend_name(self) -> str:
         """Human-readable name of the backend behind self.api, for the web
         UI's verbose trace ("which API is being called")."""
-        return {"Client": "HikerAPI", "InstagrapiClient": "instagrapi"}.get(
+        return {"Client": "HikerAPI", "InstagrapiClient": "instagrapi", "HerascrapeClient": "herascrape"}.get(
             type(self._backend_client).__name__, type(self._backend_client).__name__
         )
 
@@ -1611,7 +1612,7 @@ def hiker_balance() -> Optional[dict]:
     when HikerAPI isn't the backend in use. /sys/balance is free (HikerAPI
     doesn't bill it); the hikerapi client has no method for it, hence its
     generic _request."""
-    if os.getenv("INSTAGRAM_BACKEND") == "instagrapi":
+    if os.getenv("INSTAGRAM_BACKEND") in ("instagrapi", "herascrape"):
         return None
     token = resolve_hiker_token()
     if not token:
@@ -1631,10 +1632,10 @@ def hiker_balance() -> Optional[dict]:
 def build_service(target: str, backend: Optional[str] = None) -> OsintgramService:
     """Construct an OsintgramService using the configured backend.
 
-    `backend` is "hikerapi", "instagrapi", or None to auto-select (also
-    overridable via the INSTAGRAM_BACKEND env var): prefer HikerAPI if a
-    token is configured, otherwise fall back to instagrapi if a saved
-    session exists.
+    `backend` is "hikerapi", "instagrapi", "herascrape", or None to
+    auto-select (also overridable via the INSTAGRAM_BACKEND env var): prefer
+    HikerAPI if a token is configured, otherwise fall back to instagrapi if a
+    saved session exists. herascrape is never auto-selected.
     """
     backend = backend or os.getenv("INSTAGRAM_BACKEND")
 
@@ -1673,4 +1674,9 @@ def build_service(target: str, backend: Optional[str] = None) -> OsintgramServic
         except InstagrapiBackendError as e:
             raise OsintServiceError(str(e)) from e
 
-    raise OsintServiceError(f"Unknown INSTAGRAM_BACKEND: {backend!r} (expected hikerapi or instagrapi)")
+    if backend == "herascrape":
+        from src.herascrape_backend import HerascrapeClient
+
+        return OsintgramService(target, HerascrapeClient.from_env())
+
+    raise OsintServiceError(f"Unknown INSTAGRAM_BACKEND: {backend!r} (expected hikerapi, instagrapi or herascrape)")

@@ -1,0 +1,33 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "external_id": 253948498642961,
+    "external_id_source": "facebook_places",
+    "name": "Colosseo, Roma",
+    "address": "Roma, Italy",
+    "lat": 44.063976556187,
+    "lng": 12.538360052397
+   },
+   {
+    "external_id": 1388219764760910,
+    "external_id_source": "facebook_places",
+    "name": "Colosseo - Roma",
+    "address": "Piazza del Colosseo",
+    "lat": 41.891240353941,
+    "lng": 12.491808429788
+   },
+   {
+    "external_id": 454260031291870,
+    "external_id_source": "facebook_places",
+    "name": "Colosseo - Roma",
+    "address": "Rome, Italy",
+    "lat": 45.4841063,
+    "lng": 9.208905
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false
+ }
+}

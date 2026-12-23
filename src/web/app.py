@@ -36,6 +36,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src import artwork
+from src.herascrape_backend import UNSUPPORTED_CHOICES as HERASCRAPE_UNSUPPORTED_CHOICES
 from src.osint_service import (
     OsintgramService,
     OsintServiceError,
@@ -839,6 +840,8 @@ def clear_cache():
 @app.get("/api/tools")
 def list_tools():
     """Commands and their parameters, for the web UI's manual ("Base") mode."""
+    if os.getenv("INSTAGRAM_BACKEND") == "herascrape":
+        return tool_specs(HERASCRAPE_UNSUPPORTED_CHOICES)
     return TOOL_SPECS
 
 
@@ -925,7 +928,7 @@ class TokenRequest(BaseModel):
 def _token_state() -> dict:
     """What the UI needs to show about the key - never the key itself."""
     source = hiker_token_source()
-    return {
+    state = {
         "configured": source is not None,
         # "env" means HIKERAPI_TOKEN wins over anything typed here; the UI
         # says so instead of letting a pasted key look like it took effect.
@@ -933,6 +936,9 @@ def _token_state() -> dict:
         "locked": source == "env",
         "preview": mask_token(resolve_hiker_token()),
     }
+    if os.getenv("INSTAGRAM_BACKEND") == "herascrape":
+        state["required"] = False  # the UI hides the HikerAPI key panel
+    return state
 
 
 @app.get("/api/token")

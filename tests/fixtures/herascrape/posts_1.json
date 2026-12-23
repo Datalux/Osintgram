@@ -1,0 +1,521 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "id": "3000000000000000002_1000000001",
+    "code": "CmiJBr2LAAC",
+    "media_type": 8,
+    "product_type": "carousel_container",
+    "like_count": 1502884,
+    "comment_count": 7060,
+    "play_count": null,
+    "ig_play_count": null,
+    "view_count": null,
+    "is_paid_partnership": false,
+    "taken_at": 1788276670,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 3"
+    },
+    "user": {
+     "id": "1000000001",
+     "username": "user1",
+     "full_name": "User1",
+     "is_private": false,
+     "is_verified": true,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user1.jpg"
+    },
+    "location": null,
+    "usertags": {
+     "in": [
+      {
+       "position": [
+        0.5,
+        0.5
+       ],
+       "user": {
+        "id": "1000000003",
+        "username": "user2",
+        "full_name": "User2",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user2.jpg"
+       }
+      },
+      {
+       "position": [
+        0.5331674959,
+        0.5812603648
+       ],
+       "user": {
+        "id": "1000000004",
+        "username": "user3",
+        "full_name": "User3",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user3.jpg"
+       }
+      },
+      {
+       "position": [
+        0.5,
+        0.5
+       ],
+       "user": {
+        "id": "1000000005",
+        "username": "user4",
+        "full_name": "User4",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user4.jpg"
+       }
+      }
+     ]
+    },
+    "coauthor_producers": [
+     {
+      "id": "1000000006",
+      "username": "user5",
+      "full_name": "User5",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user5.jpg"
+     },
+     {
+      "id": "1000000007",
+      "username": "user6",
+      "full_name": "User6",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user6.jpg"
+     },
+     {
+      "id": "1000000003",
+      "username": "user2",
+      "full_name": "User2",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user2.jpg"
+     },
+     {
+      "id": "1000000008",
+      "username": "user7",
+      "full_name": "User7",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user7.jpg"
+     },
+     {
+      "id": "1000000005",
+      "username": "user4",
+      "full_name": "User4",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user4.jpg"
+     }
+    ],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1080,
+       "height": 1358,
+       "url": "https://cdn.test/3.jpg"
+      },
+      {
+       "width": 373,
+       "height": 469,
+       "url": "https://cdn.test/4.jpg"
+      }
+     ]
+    },
+    "video_versions": null,
+    "carousel_media": [
+     {
+      "id": "3000000000000000009_1000000001",
+      "pk": "3000000000000000009",
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "like_count": null,
+      "taken_at": 1788276669,
+      "accessibility_caption": null,
+      "caption": {
+       "text": "Sample text 4"
+      },
+      "usertags": {
+       "in": [
+        {
+         "position": [
+          0.5,
+          0.5
+         ],
+         "user": {
+          "id": "1000000003",
+          "username": "user2",
+          "full_name": "User2",
+          "is_private": false,
+          "is_verified": true,
+          "profile_pic_url": "https://cdn.test/user2.jpg"
+         }
+        },
+        {
+         "position": [
+          0.5,
+          0.5
+         ],
+         "user": {
+          "id": "1000000005",
+          "username": "user4",
+          "full_name": "User4",
+          "is_private": false,
+          "is_verified": true,
+          "profile_pic_url": "https://cdn.test/user4.jpg"
+         }
+        },
+        {
+         "position": [
+          0.5,
+          0.5
+         ],
+         "user": {
+          "id": "1000000008",
+          "username": "user7",
+          "full_name": "User7",
+          "is_private": false,
+          "is_verified": true,
+          "profile_pic_url": "https://cdn.test/user7.jpg"
+         }
+        }
+       ]
+      },
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1080,
+         "height": 1358,
+         "url": "https://cdn.test/5.jpg"
+        },
+        {
+         "width": 373,
+         "height": 469,
+         "url": "https://cdn.test/6.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     },
+     {
+      "id": "3000000000000000010_1000000001",
+      "pk": "3000000000000000010",
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "like_count": null,
+      "taken_at": 1788276669,
+      "accessibility_caption": null,
+      "caption": {
+       "text": "Sample text 5"
+      },
+      "usertags": null,
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1080,
+         "height": 1358,
+         "url": "https://cdn.test/7.jpg"
+        },
+        {
+         "width": 373,
+         "height": 469,
+         "url": "https://cdn.test/8.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     },
+     {
+      "id": "3000000000000000011_1000000001",
+      "pk": "3000000000000000011",
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "like_count": null,
+      "taken_at": 1788276669,
+      "accessibility_caption": null,
+      "caption": {
+       "text": "Sample text 6"
+      },
+      "usertags": {
+       "in": [
+        {
+         "position": [
+          0.5331674959,
+          0.5812603648
+         ],
+         "user": {
+          "id": "1000000004",
+          "username": "user3",
+          "full_name": "User3",
+          "is_private": false,
+          "is_verified": true,
+          "profile_pic_url": "https://cdn.test/user3.jpg"
+         }
+        }
+       ]
+      },
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1080,
+         "height": 1358,
+         "url": "https://cdn.test/9.jpg"
+        },
+        {
+         "width": 373,
+         "height": 469,
+         "url": "https://cdn.test/10.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     }
+    ]
+   },
+   {
+    "id": "3000000000000000012_1000000001",
+    "code": "CmiJBr2LAAM",
+    "media_type": 1,
+    "product_type": "feed",
+    "like_count": 402966,
+    "comment_count": 1867,
+    "play_count": null,
+    "ig_play_count": null,
+    "view_count": null,
+    "is_paid_partnership": false,
+    "taken_at": 1789563328,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 7 #tag1 #tag2 #tag3"
+    },
+    "user": {
+     "id": "1000000001",
+     "username": "user1",
+     "full_name": "User1",
+     "is_private": false,
+     "is_verified": true,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user1.jpg"
+    },
+    "location": null,
+    "usertags": null,
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1080,
+       "height": 1080,
+       "url": "https://cdn.test/11.jpg"
+      },
+      {
+       "width": 373,
+       "height": 373,
+       "url": "https://cdn.test/12.jpg"
+      }
+     ]
+    },
+    "video_versions": null
+   },
+   {
+    "id": "3000000000000000013_1000000014",
+    "code": "CmiJBr2LAAN",
+    "media_type": 2,
+    "product_type": "clips",
+    "like_count": 55808,
+    "comment_count": 445,
+    "play_count": 5119719,
+    "ig_play_count": 5119719,
+    "view_count": 5119719,
+    "is_paid_partnership": false,
+    "taken_at": 1788867164,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 8 #tag4"
+    },
+    "user": {
+     "id": "1000000014",
+     "username": "user8",
+     "full_name": "User8",
+     "is_private": false,
+     "is_verified": true,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user8.jpg"
+    },
+    "location": null,
+    "usertags": {
+     "in": [
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "id": "1000000001",
+        "username": "user1",
+        "full_name": "User1",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user1.jpg"
+       }
+      }
+     ]
+    },
+    "coauthor_producers": [
+     {
+      "id": "1000000001",
+      "username": "user1",
+      "full_name": "User1",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user1.jpg"
+     }
+    ],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 373,
+       "height": 663,
+       "url": "https://cdn.test/13.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "type": 101,
+      "width": 720,
+      "height": 1280,
+      "url": "https://cdn.test/14.mp4"
+     }
+    ],
+    "clips_metadata": {
+     "music_info": null,
+     "original_sound_info": {
+      "original_audio_title": "Original audio",
+      "ig_artist": {
+       "username": "user8"
+      }
+     }
+    }
+   },
+   {
+    "id": "3000000000000000015_1000000016",
+    "code": "CmiJBr2LAAP",
+    "media_type": 2,
+    "product_type": "clips",
+    "like_count": 274196,
+    "comment_count": 1311,
+    "play_count": 6098127,
+    "ig_play_count": 6098127,
+    "view_count": 6098127,
+    "is_paid_partnership": false,
+    "taken_at": 1788713849,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 9"
+    },
+    "user": {
+     "id": "1000000016",
+     "username": "user9",
+     "full_name": "User9",
+     "is_private": false,
+     "is_verified": true,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user9.jpg"
+    },
+    "location": {
+     "pk": 1783641135097024,
+     "name": "International Space Station",
+     "address": "Low Earth Orbit",
+     "city": "",
+     "lat": 28.330070994317,
+     "lng": -80.661535263062
+    },
+    "usertags": {
+     "in": [
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "id": "1000000001",
+        "username": "user1",
+        "full_name": "User1",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user1.jpg"
+       }
+      },
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "id": "1000000017",
+        "username": "user10",
+        "full_name": "User10",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user10.jpg"
+       }
+      }
+     ]
+    },
+    "coauthor_producers": [
+     {
+      "id": "1000000001",
+      "username": "user1",
+      "full_name": "User1",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user1.jpg"
+     },
+     {
+      "id": "1000000017",
+      "username": "user10",
+      "full_name": "User10",
+      "is_private": false,
+      "is_verified": true,
+      "profile_pic_url": "https://cdn.test/user10.jpg"
+     }
+    ],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 373,
+       "height": 663,
+       "url": "https://cdn.test/15.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "type": 101,
+      "width": 720,
+      "height": 1280,
+      "url": "https://cdn.test/16.mp4"
+     }
+    ],
+    "clips_metadata": {
+     "music_info": {
+      "music_asset_info": {
+       "title": "Sample song",
+       "display_artist": "Sample artist"
+      }
+     }
+    }
+   }
+  ],
+  "next_cursor": "posts-cursor-2",
+  "has_more": true
+ }
+}

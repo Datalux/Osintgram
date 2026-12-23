@@ -1,0 +1,243 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "id": "3000000000000000047_1000000048",
+    "pk": 3000000000000000047,
+    "code": "CmiJBr2LAAv",
+    "media_type": 8,
+    "product_type": "carousel_container",
+    "like_count": 44,
+    "comment_count": 5,
+    "is_paid_partnership": false,
+    "taken_at": 1789623604,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 18"
+    },
+    "user": {
+     "pk": 1000000048,
+     "id": "1000000048",
+     "username": "user27",
+     "full_name": "User27",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user27.jpg"
+    },
+    "location": {
+     "pk": 253948498642961,
+     "name": "Colosseo, Roma",
+     "address": "Roma, Italy",
+     "city": "",
+     "lat": 44.063976556187,
+     "lng": 12.538360052397
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1080,
+       "height": 1440,
+       "url": "https://cdn.test/42.jpg"
+      },
+      {
+       "width": 480,
+       "height": 640,
+       "url": "https://cdn.test/43.jpg"
+      }
+     ]
+    },
+    "video_versions": null,
+    "carousel_media": [
+     {
+      "id": "3000000000000000049_1000000048",
+      "pk": 3000000000000000049,
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "taken_at": 1789623603,
+      "accessibility_caption": null,
+      "caption": null,
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1080,
+         "height": 1440,
+         "url": "https://cdn.test/44.jpg"
+        },
+        {
+         "width": 480,
+         "height": 640,
+         "url": "https://cdn.test/45.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     },
+     {
+      "id": "3000000000000000050_1000000048",
+      "pk": 3000000000000000050,
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "taken_at": 1789623603,
+      "accessibility_caption": null,
+      "caption": null,
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1080,
+         "height": 1440,
+         "url": "https://cdn.test/46.jpg"
+        },
+        {
+         "width": 480,
+         "height": 640,
+         "url": "https://cdn.test/47.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     },
+     {
+      "id": "3000000000000000051_1000000048",
+      "pk": 3000000000000000051,
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "taken_at": 1789623603,
+      "accessibility_caption": null,
+      "caption": null,
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1080,
+         "height": 1440,
+         "url": "https://cdn.test/48.jpg"
+        },
+        {
+         "width": 480,
+         "height": 640,
+         "url": "https://cdn.test/49.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     }
+    ]
+   },
+   {
+    "id": "3000000000000000052_1000000053",
+    "pk": 3000000000000000052,
+    "code": "CmiJBr2LAA0",
+    "media_type": 2,
+    "product_type": "clips",
+    "like_count": 2,
+    "comment_count": 0,
+    "play_count": 26,
+    "ig_play_count": 15,
+    "is_paid_partnership": false,
+    "taken_at": 1789620473,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 19"
+    },
+    "user": {
+     "pk": 1000000053,
+     "id": "1000000053",
+     "username": "user28",
+     "full_name": "User28",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user28.jpg"
+    },
+    "location": {
+     "pk": 253948498642961,
+     "name": "Colosseo, Roma",
+     "address": "Roma, Italy",
+     "city": "",
+     "lat": 44.063976556187,
+     "lng": 12.538360052397
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 480,
+       "height": 852,
+       "url": "https://cdn.test/50.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "type": 101,
+      "width": 720,
+      "height": 1280,
+      "url": "https://cdn.test/51.mp4"
+     }
+    ],
+    "clips_metadata": {
+     "music_info": null,
+     "original_sound_info": {
+      "original_audio_title": "Original audio",
+      "ig_artist": {
+       "username": "user28"
+      }
+     }
+    }
+   },
+   {
+    "id": "3000000000000000054_1000000055",
+    "pk": 3000000000000000054,
+    "code": "CmiJBr2LAA2",
+    "media_type": 1,
+    "product_type": "feed",
+    "like_count": 4,
+    "comment_count": 0,
+    "is_paid_partnership": false,
+    "taken_at": 1789618599,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 20 #tag21 #tag22 #tag23 #tag24 #tag25"
+    },
+    "user": {
+     "pk": 1000000055,
+     "id": "1000000055",
+     "username": "user29",
+     "full_name": "User29",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user29.jpg"
+    },
+    "location": {
+     "pk": 253948498642961,
+     "name": "Colosseo, Roma",
+     "address": "Roma, Italy",
+     "city": "",
+     "lat": 44.063976556187,
+     "lng": 12.538360052397
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1290,
+       "height": 1720,
+       "url": "https://cdn.test/52.jpg"
+      },
+      {
+       "width": 480,
+       "height": 640,
+       "url": "https://cdn.test/53.jpg"
+      }
+     ]
+    },
+    "video_versions": null
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false
+ }
+}

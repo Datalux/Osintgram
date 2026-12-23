@@ -1,0 +1,252 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "id": "3000000000000000032_1000000033",
+    "pk": 3000000000000000032,
+    "code": "CmiJBr2LAAg",
+    "media_type": 2,
+    "product_type": "clips",
+    "like_count": 3,
+    "comment_count": 8,
+    "play_count": 5688,
+    "ig_play_count": 5688,
+    "is_paid_partnership": false,
+    "taken_at": 1779806963,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 13"
+    },
+    "user": {
+     "pk": 1000000033,
+     "id": "1000000033",
+     "username": "user19",
+     "full_name": "User19",
+     "is_private": false,
+     "is_verified": true,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user19.jpg"
+    },
+    "usertags": {
+     "in": [
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "pk": 1000000001,
+        "id": "1000000001",
+        "username": "user1",
+        "full_name": "User1",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user1.jpg"
+       }
+      },
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "pk": 1000000034,
+        "id": "1000000034",
+        "username": "user20",
+        "full_name": "User20",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user20.jpg"
+       }
+      },
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "pk": 1000000035,
+        "id": "1000000035",
+        "username": "user21",
+        "full_name": "User21",
+        "is_private": false,
+        "is_verified": false,
+        "profile_pic_url": "https://cdn.test/user21.jpg"
+       }
+      }
+     ]
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 412,
+       "height": 731,
+       "url": "https://cdn.test/29.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "type": 101,
+      "width": 720,
+      "height": 1280,
+      "url": "https://cdn.test/30.mp4"
+     }
+    ],
+    "clips_metadata": {
+     "music_info": null,
+     "original_sound_info": {
+      "original_audio_title": "Original audio",
+      "ig_artist": {
+       "username": "user22"
+      }
+     }
+    }
+   },
+   {
+    "id": "3000000000000000037_1000000038",
+    "pk": 3000000000000000037,
+    "code": "CmiJBr2LAAl",
+    "media_type": 2,
+    "product_type": "clips",
+    "like_count": 12868,
+    "comment_count": 72,
+    "play_count": 231553,
+    "ig_play_count": 231553,
+    "is_paid_partnership": false,
+    "taken_at": 1766600499,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 14 #tag1 #tag9 #tag10 #tag11 #tag12"
+    },
+    "user": {
+     "pk": 1000000038,
+     "id": "1000000038",
+     "username": "user23",
+     "full_name": "User23",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user23.jpg"
+    },
+    "usertags": {
+     "in": [
+      {
+       "position": [
+        0,
+        0
+       ],
+       "user": {
+        "pk": 1000000001,
+        "id": "1000000001",
+        "username": "user1",
+        "full_name": "User1",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user1.jpg"
+       }
+      }
+     ]
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 412,
+       "height": 732,
+       "url": "https://cdn.test/31.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "type": 101,
+      "width": 720,
+      "height": 1280,
+      "url": "https://cdn.test/32.mp4"
+     }
+    ],
+    "clips_metadata": {
+     "music_info": {
+      "music_asset_info": {
+       "title": "Sample song",
+       "display_artist": "Sample artist"
+      }
+     }
+    }
+   },
+   {
+    "id": "3000000000000000039_1000000040",
+    "pk": 3000000000000000039,
+    "code": "CmiJBr2LAAn",
+    "media_type": 1,
+    "product_type": "feed",
+    "like_count": 358,
+    "comment_count": 14,
+    "is_paid_partnership": false,
+    "taken_at": 1745444434,
+    "accessibility_caption": null,
+    "caption": {
+     "text": "Sample text 15 #tag13 #tag9 #tag1 #tag14 #tag15 #tag16 #tag17 #tag18 #tag19 #tag20"
+    },
+    "user": {
+     "pk": 1000000040,
+     "id": "1000000040",
+     "username": "user24",
+     "full_name": "User24",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user24.jpg"
+    },
+    "location": {
+     "pk": 215989982,
+     "name": "Kennedy Space Center VAB (Vehicle Assembly Building)",
+     "address": "",
+     "city": "",
+     "lat": 28.586146920033,
+     "lng": -80.651195918314
+    },
+    "usertags": {
+     "in": [
+      {
+       "position": [
+        0.4791666508,
+        0.3708333015
+       ],
+       "user": {
+        "pk": 1000000001,
+        "id": "1000000001",
+        "username": "user1",
+        "full_name": "User1",
+        "is_private": false,
+        "is_verified": true,
+        "profile_pic_url": "https://cdn.test/user1.jpg"
+       }
+      }
+     ]
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1170,
+       "height": 1560,
+       "url": "https://cdn.test/33.jpg"
+      },
+      {
+       "width": 412,
+       "height": 549,
+       "url": "https://cdn.test/34.jpg"
+      }
+     ]
+    },
+    "video_versions": null
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false
+ }
+}
