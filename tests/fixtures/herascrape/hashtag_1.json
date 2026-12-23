@@ -1,0 +1,199 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "id": "3000000000000000101_1000000101",
+    "code": "CmiJBr2LABl",
+    "media_type": 1,
+    "product_type": "feed",
+    "like_count": 118,
+    "comment_count": 6,
+    "is_paid_partnership": false,
+    "taken_at": 1789626060,
+    "caption": {
+     "text": "Sample text 1 #milano"
+    },
+    "user": {
+     "id": "1000000101",
+     "username": "user101",
+     "full_name": "User101",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user101.jpg"
+    },
+    "location": null,
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1080,
+       "height": 810,
+       "url": "https://cdn.test/501.jpg"
+      },
+      {
+       "width": 640,
+       "height": 480,
+       "url": "https://cdn.test/502.jpg"
+      }
+     ]
+    },
+    "video_versions": null,
+    "carousel_media": null,
+    "play_count": null,
+    "ig_play_count": null,
+    "clips_metadata": null
+   },
+   {
+    "id": "3000000000000000102_1000000102",
+    "code": "CmiJBr2LABm",
+    "media_type": 2,
+    "product_type": "clips",
+    "like_count": 410000,
+    "comment_count": 1800,
+    "is_paid_partnership": false,
+    "taken_at": 1789626120,
+    "caption": {
+     "text": "Sample text 2 #milano"
+    },
+    "user": {
+     "id": "1000000102",
+     "username": "user102",
+     "full_name": "User102",
+     "is_private": false,
+     "is_verified": true,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user102.jpg"
+    },
+    "location": {
+     "pk": 253948498642961,
+     "name": "Colosseo, Roma",
+     "address": "Roma, Italy",
+     "city": "",
+     "lat": 44.063976556187,
+     "lng": 12.538360052397
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 412,
+       "height": 732,
+       "url": "https://cdn.test/503.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "width": 720,
+      "height": 1280,
+      "type": 101,
+      "url": "https://cdn.test/504.mp4"
+     }
+    ],
+    "carousel_media": null,
+    "play_count": 4300000,
+    "ig_play_count": 3900000,
+    "clips_metadata": null
+   },
+   {
+    "id": "3000000000000000103_1000000103",
+    "code": "CmiJBr2LABn",
+    "media_type": 8,
+    "product_type": "carousel_container",
+    "like_count": 698,
+    "comment_count": 24,
+    "is_paid_partnership": false,
+    "taken_at": 1789626180,
+    "caption": {
+     "text": "Sample text 3 #milano"
+    },
+    "user": {
+     "id": "1000000103",
+     "username": "user103",
+     "full_name": "User103",
+     "is_private": false,
+     "is_verified": false,
+     "has_anonymous_profile_picture": false,
+     "profile_pic_url": "https://cdn.test/user103.jpg"
+    },
+    "location": {
+     "pk": 253948498642961,
+     "name": "Colosseo, Roma",
+     "address": "Roma, Italy",
+     "city": "",
+     "lat": 44.063976556187,
+     "lng": 12.538360052397
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1170,
+       "height": 1170,
+       "url": "https://cdn.test/505.jpg"
+      },
+      {
+       "width": 412,
+       "height": 412,
+       "url": "https://cdn.test/506.jpg"
+      }
+     ]
+    },
+    "video_versions": null,
+    "carousel_media": [
+     {
+      "id": "3000000000000000104_1000000103",
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "taken_at": 1789626240,
+      "caption": null,
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1170,
+         "height": 1170,
+         "url": "https://cdn.test/507.jpg"
+        },
+        {
+         "width": 412,
+         "height": 412,
+         "url": "https://cdn.test/508.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     },
+     {
+      "id": "3000000000000000105_1000000103",
+      "media_type": 1,
+      "product_type": "carousel_item",
+      "taken_at": 1789626300,
+      "caption": null,
+      "image_versions2": {
+       "candidates": [
+        {
+         "width": 1170,
+         "height": 1170,
+         "url": "https://cdn.test/509.jpg"
+        },
+        {
+         "width": 412,
+         "height": 412,
+         "url": "https://cdn.test/510.jpg"
+        }
+       ]
+      },
+      "video_versions": null
+     }
+    ],
+    "play_count": null,
+    "ig_play_count": null,
+    "clips_metadata": null
+   }
+  ],
+  "next_cursor": "hashtag-cursor-2",
+  "has_more": true
+ }
+}

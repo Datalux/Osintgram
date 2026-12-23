@@ -364,8 +364,8 @@ class OsintgramService:
         # `target` may be None: hashtag/place searches don't belong to any
         # account, and resolving one would cost a request for nothing. The
         # capabilities that do need a target call _require_target().
-        self.target = target
-        self.user = self._fetch_user(target) if target else {}
+        self.target = target.strip().lstrip("@") if target else target
+        self.user = self._fetch_user(self.target) if self.target else {}
         self.target_id = self.user.get("pk")
         self.is_private = bool(self.user.get("is_private"))
 
@@ -385,6 +385,7 @@ class OsintgramService:
         return self.api.call_count
 
     def _fetch_user(self, username: str) -> dict:
+        username = username.strip().lstrip("@")
         try:
             data = self.api.user_by_username_v2(username)
         except Exception as e:
@@ -445,9 +446,16 @@ class OsintgramService:
             items = list(normalize_payload(result.get("response", {}).get(results_key, [])))
             collected_count += len(items)
             yield from items
+            self._warn_if_cut_short(result, collected_count)
             next_page_id = result.get("next_page_id")
             if not next_page_id:
                 return
+
+    def _warn_if_cut_short(self, result: dict, collected: int) -> None:
+        """An error body past the first page ends a list early: say so."""
+        if collected and result.get("error"):
+            self.partial_warning = (
+                f"Stopped early after {collected} items: {result['error']}. Results are partial / incomplete.")
 
     def _paginate(
         self, api_method, results_key: str, limit: Optional[int] = None, cursor_param: str = "page_id", user_id=None
@@ -476,6 +484,7 @@ class OsintgramService:
                     return data
                 raise HikerAPIError(str(e)) from e
             data.extend(result.get("response", {}).get("comments", []))
+            self._warn_if_cut_short(result, len(data))
             next_page_id = result.get("next_page_id")
             if limit is not None and len(data) >= limit:
                 return data[:limit]
@@ -1271,11 +1280,18 @@ class OsintgramService:
         was created / last updated. Reaches back long after normal stories
         expire."""
         self._require_public()
-        try:
-            data = self.api.user_highlights_v2(self.target_id)
-        except RequestLimitReachedError:
-            return []
-        tray = data.get("response", {}).get("tray") or []
+        tray = []
+        page_id = None
+        while True:
+            try:
+                data = self.api.user_highlights_v2(self.target_id, **({"page_id": page_id} if page_id else {}))
+            except RequestLimitReachedError:
+                break
+            tray.extend(data.get("response", {}).get("tray") or [])
+            self._warn_if_cut_short(data, len(tray))
+            page_id = data.get("next_page_id")
+            if not page_id:
+                break
         highlights = []
         for item in tray:
             cover = item.get("cover_media") or {}

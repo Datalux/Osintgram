@@ -120,7 +120,14 @@ export INSTAGRAM_BACKEND=herascrape
 export HERASCRAPE_API_KEY=your_key_here
 ```
 
-In Docker, add both to the `environment:` list in `docker-compose.yml`.
+In Docker, export both in your shell and add these lines to the `environment:`
+list in `docker-compose.yml`. They pass the values through, so the key never
+ends up in a file git tracks:
+
+```yaml
+      - INSTAGRAM_BACKEND
+      - HERASCRAPE_API_KEY
+```
 
 - **What leaves your machine:** the usernames, hashtags, places and post ids you
   search are sent to `api.herascrape.com`. See its
@@ -128,6 +135,8 @@ In Docker, add both to the `environment:` list in `docker-compose.yml`.
 - **What it covers:** every command. Two inputs don't work: "Hashtag search" has
   only the "Most popular" sort (Instagram removed the recent tab), and "Post
   comments" can't follow a `/share/...` short link.
+- **Large accounts:** Instagram may list only about 50 followers for a very large
+  account, whatever the `limit`. HikerAPI gets the same short list.
 - **What the page doesn't show:** the HikerAPI key panel and the credit in the
   title bar are hidden. Check your balance on the herascrape site.
 

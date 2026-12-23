@@ -33,6 +33,10 @@ UID = recorded("profile")["data"]["pk"]
 UNAVAILABLE = {"status": "server_error", "error_code": "upstream_unavailable", "detail": "please retry"}
 
 
+def refusal(code):
+    return {"status": "error", "error_code": code, "detail": "refused"}
+
+
 class FakeApi:
     """Serves recorded responses by path (and cursor), and keeps every request it got."""
 
@@ -57,6 +61,8 @@ class FakeApi:
         cursor = request.url.params.get("cursor") or request.url.params.get("min_id")
         key = f"{request.url.path}?{cursor}" if cursor else request.url.path
         status, body = self.routes.get(key, (404, recorded("error_profile_not_found")))
+        if status is None:
+            raise httpx.ReadTimeout("", request=request)
         return httpx.Response(status, json=body)
 
     def paths(self):
@@ -119,6 +125,16 @@ def test_network_stories_and_highlights(service):
     assert len(service.get_suggested_profiles()) == len(recorded("similar")["data"]["items"])
 
 
+def test_highlights_beyond_the_first_page_are_listed_and_counted(service, api):
+    first, second = recorded("highlights"), recorded("highlights")
+    first["data"].update(next_cursor="c2", has_more=True)
+    api.routes[f"/users/{UID}/highlights"] = (200, first)
+    api.routes[f"/users/{UID}/highlights?c2"] = (200, second)
+    before = service.api_call_count
+    assert len(service.get_highlights()) == len(first["data"]["items"]) + len(second["data"]["items"])
+    assert service.api_call_count - before == 2
+
+
 def test_comments_are_paged_and_a_missing_post_has_none(service, api):
     api.routes["/posts/123_456/comments"] = (200, recorded("comments_1"))
     api.routes["/posts/123_456/comments?comments-cursor-2"] = (200, recorded("comments_2"))
@@ -131,6 +147,13 @@ def test_comments_are_paged_and_a_missing_post_has_none(service, api):
     assert all(c["created_at"] for c in service.get_comment_data(limit_posts=1))
 
 
+def test_a_restricted_post_does_not_end_a_comment_scan(service, api):
+    first, second = (p["id"] for p in recorded("posts_1")["data"]["items"][:2])
+    api.routes[f"/posts/{first}/comments"] = (403, refusal("geoblock_required"))
+    api.routes[f"/posts/{second}/comments"] = (200, recorded("comments_2"))
+    assert {c["post_id"] for c in service.get_comment_data(limit_posts=2)} == {second}
+
+
 def test_place_search_uses_the_place_id_as_the_location(service, api):
     place = recorded("places")["data"]["items"][0]
     api.routes[f"/locations/{place['external_id']}/recent"] = (200, recorded("location_recent"))
@@ -139,16 +162,15 @@ def test_place_search_uses_the_place_id_as_the_location(service, api):
     assert result["posts"] == 3 and result["authors"] and result["previews"][0]["author"]
 
 
-def test_hashtag_search_stops_at_an_empty_page(service, api):
-    # Hand-built, not recorded: hashtag pages have the same shape as location pages.
-    items = recorded("location_recent")["data"]["items"]
-    first = {"status": "success", "data": {"items": items, "next_cursor": "c2", "has_more": True}}
-    empty = {"status": "success", "data": {"items": [], "next_cursor": "c3", "has_more": True}}
-    api.routes["/hashtags/milano/top"] = (200, first)
-    api.routes["/hashtags/milano/top?c2"] = (200, empty)
+def test_hashtag_search_reads_every_page_and_stops_at_an_empty_one(service, api):
+    empty = {"status": "success", "data": {"items": [], "next_cursor": "hashtag-cursor-4", "has_more": True}}
+    api.routes["/hashtags/milano/top"] = (200, recorded("hashtag_1"))
+    api.routes["/hashtags/milano/top?hashtag-cursor-2"] = (200, recorded("hashtag_2"))
+    api.routes["/hashtags/milano/top?hashtag-cursor-3"] = (200, empty)
     result = service.search_hashtag("#milano", limit=50)
-    assert result["posts"] == len(items) and result["previews"][0]["author"]
-    assert api.paths().count("/hashtags/milano/top") == 2
+    assert result["posts"] == 5 and len(result["authors"]) == 5
+    assert all(p["author"] and p["thumbnail_url"] and p["permalink"] for p in result["previews"])
+    assert api.paths().count("/hashtags/milano/top") == 3
 
 
 def test_the_removed_hashtag_sort_says_so_without_a_request(service, api):
@@ -163,6 +185,18 @@ def test_unknown_target(api):
         OsintgramService("nobody", HerascrapeClient("hs_test", transport=httpx.MockTransport(api)))
 
 
+def test_a_username_works_with_or_without_the_at_sign(service, api):
+    transport = httpx.MockTransport(api)
+    typed = OsintgramService("@someone", HerascrapeClient("hs_test", transport=transport))
+    assert typed.get_user_info()["id"] == UID and typed.get_user_info()["username"] == "someone"
+    assert service.compare_with("@someone", scope="followings")["other"]
+    before = len(api.requests)
+    for name in ("some one", "someone/", "a?b"):
+        with pytest.raises(TargetNotFoundError):
+            OsintgramService(name, HerascrapeClient("hs_test", transport=transport))
+    assert len(api.requests) == before
+
+
 def test_a_rejected_key_is_reported(api):
     api.routes["/users/username/someone"] = (401, recorded("error_unauthorized"))
     with pytest.raises(HikerAPIError, match="Invalid API key"):
@@ -175,6 +209,23 @@ def test_a_private_account_is_an_error_not_an_empty_list(service, api):
         service.get_followers()
 
 
+def test_a_hidden_list_is_an_error_not_an_empty_list(service, api):
+    hidden = {"status": "success", "data": {"items": [], "next_cursor": None, "has_more": False, "list_hidden": True}}
+    api.routes[f"/users/{UID}/followers"] = (200, hidden)
+    with pytest.raises(OsintServiceError, match="hides"):
+        service.audit_followers()
+
+
+@pytest.mark.parametrize("failure", [(503, UNAVAILABLE), (402, refusal("insufficient_balance")), (None, None)])
+def test_an_error_mid_list_keeps_the_pages_already_fetched(service, api, failure):
+    first = recorded("followers")
+    first["data"].update(next_cursor="c2", has_more=True)
+    api.routes[f"/users/{UID}/followers"] = (200, first)
+    api.routes[f"/users/{UID}/followers?c2"] = failure
+    assert len(service.get_followers()) == len(first["data"]["items"])
+    assert "herascrape" in service.partial_warning
+
+
 def test_an_outage_is_retried_then_reported(service, api):
     api.routes[f"/users/{UID}/followers"] = (503, UNAVAILABLE)
     before = service.api_call_count
@@ -185,10 +236,19 @@ def test_an_outage_is_retried_then_reported(service, api):
 
 def test_a_contact_scan_skips_accounts_that_fail(service, api):
     followers = [u["pk"] for u in recorded("followers")["data"]["items"]]
-    api.routes[f"/users/{followers[0]}"] = (503, UNAVAILABLE)
-    api.routes[f"/users/{followers[2]}"] = (200, recorded("user_by_id"))
+    failures = [(503, UNAVAILABLE), (403, recorded("error_private_account")), (None, None)]
+    for pk, failure in zip(followers, failures):
+        api.routes[f"/users/{pk}"] = failure
+    api.routes[f"/users/{followers[3]}"] = (200, recorded("user_by_id"))
     assert [(m["id"], m["email"]) for m in service.get_followers_email()] == [
-        (followers[2], "contact@example.com")]
+        (followers[3], "contact@example.com")]
+
+
+def test_a_contact_scan_does_not_hide_a_suspended_key(service, api):
+    for user in recorded("followers")["data"]["items"]:
+        api.routes[f"/users/{user['pk']}"] = (403, refusal("account_suspended"))
+    with pytest.raises(OsintServiceError, match="account_suspended"):
+        service.get_followers_email()
 
 
 def test_cached_responses_are_not_shared_between_backends(service, api):

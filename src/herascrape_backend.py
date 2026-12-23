@@ -4,6 +4,7 @@ Community-contributed and opt-in: INSTAGRAM_BACKEND=herascrape plus HERASCRAPE_A
 API docs: https://herascrape.com/docs
 """
 import os
+import re
 from typing import Any, Optional
 from urllib.parse import quote
 
@@ -13,6 +14,7 @@ from src.osint_service import OsintServiceError, PrivateProfileError
 
 BASE_URL = "https://api.herascrape.com"
 TIMEOUT_SECONDS = 60
+USERNAME = re.compile(r"[A-Za-z0-9_.]{1,30}")
 
 # (command, parameter) -> choices the web UI should not offer on this backend.
 UNSUPPORTED_CHOICES = {("search_hashtag", "sort"): {"recent"}}
@@ -21,13 +23,13 @@ UNSUPPORTED_CHOICES = {("search_hashtag", "sort"): {"recent"}}
 class HerascrapeError(OsintServiceError):
     """herascrape refused the request."""
 
-    def __init__(self, message: str, *, status_code: int):
-        super().__init__(message)
-        self.status_code = status_code
+
+class HerascrapeNotFoundError(HerascrapeError):
+    """The account or post is gone or region-blocked."""
 
 
 class HerascrapeUnavailableError(OsintServiceError, httpx.NetworkError):
-    """A 429 or 5xx. It is a NetworkError so that _CountingApiProxy retries it."""
+    """A 429, a 5xx or no answer. It is a NetworkError so that _CountingApiProxy retries it."""
 
 
 def _error_from(response: httpx.Response) -> OsintServiceError:
@@ -43,7 +45,9 @@ def _error_from(response: httpx.Response) -> OsintServiceError:
         return HerascrapeUnavailableError(message)
     if code == "private_account":
         return PrivateProfileError(message)
-    return HerascrapeError(message, status_code=response.status_code)
+    if response.status_code == 404 or code == "geoblock_required":
+        return HerascrapeNotFoundError(message)
+    return HerascrapeError(message)
 
 
 def _next_cursor(page: dict) -> Optional[str]:
@@ -70,31 +74,41 @@ class HerascrapeClient:
         return cls(api_key)
 
     def _get(self, path: str, **params: Optional[str]) -> Any:
-        response = self._http.get(path, params={name: value for name, value in params.items() if value})
+        try:
+            response = self._http.get(path, params={name: value for name, value in params.items() if value})
+        except httpx.TransportError as e:
+            raise HerascrapeUnavailableError(f"herascrape temporarily unreachable: {type(e).__name__}") from e
         if not response.is_success:
             raise _error_from(response)
         return response.json()["data"]
 
+    def _get_user_list(self, path: str, *, key: str, cursor: Optional[str], **params: str) -> dict:
+        try:
+            page = self._get(path, cursor=cursor, **params)
+        except OsintServiceError as e:
+            if not cursor:
+                raise
+            return {"error": str(e)}  # returned, not raised, so the pages already fetched are kept
+        if page.get("list_hidden"):
+            raise OsintServiceError("This account hides this list.")
+        return _to_hiker_page(page, key=key)
+
     # ---- profile ----
 
     def user_by_username_v2(self, username: str) -> dict:
+        if not USERNAME.fullmatch(username):
+            return {"detail": "not a valid Instagram username"}
         try:
-            return {"user": self._get(f"/users/username/{quote(username, safe='')}")}
-        except HerascrapeError as e:
-            if e.status_code == 404:
-                return {"detail": str(e)}
-            raise
+            return {"user": self._get(f"/users/username/{username}")}
+        except HerascrapeNotFoundError as e:
+            return {"detail": str(e)}
 
     def user_by_id_v2(self, pk) -> dict:
-        # Failures are returned, not raised: the contact scans skip that account and carry on.
+        # Returned, not raised: the contact scans skip that account and carry on.
         try:
             return {"user": self._get(f"/users/{pk}")}
-        except HerascrapeUnavailableError as e:
+        except (HerascrapeNotFoundError, HerascrapeUnavailableError, PrivateProfileError) as e:
             return {"error": str(e)}
-        except HerascrapeError as e:
-            if e.status_code in (403, 404):
-                return {"detail": str(e)}
-            raise
 
     def user_about_gql(self, user_id) -> dict:
         about = self._get(f"/users/{user_id}/about")
@@ -108,8 +122,8 @@ class HerascrapeClient:
     def user_stories_v2(self, user_id) -> dict:
         return {"reel": {"items": self._get(f"/users/{user_id}/stories")["items"]}}
 
-    def user_highlights_v2(self, user_id) -> dict:
-        return {"response": {"tray": self._get(f"/users/{user_id}/highlights")["items"]}}
+    def user_highlights_v2(self, user_id, page_id: Optional[str] = None) -> dict:
+        return self._get_user_list(f"/users/{user_id}/highlights", key="tray", cursor=page_id)
 
     def user_suggested_profiles_v2(self, user_id) -> dict:
         return {"users": self._get(f"/users/{user_id}/similar")["items"]}
@@ -117,25 +131,26 @@ class HerascrapeClient:
     # ---- lists ----
 
     def user_medias_g2(self, user_id, next_page_id: Optional[str] = None) -> dict:
-        return _to_hiker_page(self._get(f"/users/{user_id}/posts", flat="true", cursor=next_page_id), key="items")
+        return self._get_user_list(f"/users/{user_id}/posts", key="items", cursor=next_page_id, flat="true")
 
     def user_tag_medias_v2(self, user_id, page_id: Optional[str] = None) -> dict:
-        return _to_hiker_page(self._get(f"/users/{user_id}/tagged", cursor=page_id), key="items")
+        return self._get_user_list(f"/users/{user_id}/tagged", key="items", cursor=page_id)
 
     def user_followers_g2(self, user_id, page_id: Optional[str] = None) -> dict:
-        return _to_hiker_page(self._get(f"/users/{user_id}/followers", cursor=page_id), key="users")
+        return self._get_user_list(f"/users/{user_id}/followers", key="users", cursor=page_id)
 
     def user_following_g2(self, user_id, page_id: Optional[str] = None) -> dict:
-        return _to_hiker_page(self._get(f"/users/{user_id}/following", cursor=page_id), key="users")
+        return self._get_user_list(f"/users/{user_id}/following", key="users", cursor=page_id)
 
     def media_comments_v2(self, media_id, page_id: Optional[str] = None) -> dict:
         try:
             page = self._get(f"/posts/{media_id}/comments", min_id=page_id)
-        except HerascrapeError as e:
-            if e.status_code == 404:
-                # The wording OsintgramService reads as "no comments here".
-                raise RuntimeError(f"Entries not found: {e}") from e
-            raise
+        except (HerascrapeNotFoundError, PrivateProfileError) as e:
+            return {"detail": str(e)}  # one closed post must not end a scan of many
+        except OsintServiceError as e:
+            if not page_id:
+                raise
+            return {"error": str(e)}
         return {
             "response": {"comments": page["comments"]},
             "next_page_id": page.get("next_min_id") if page.get("has_more") else None,
