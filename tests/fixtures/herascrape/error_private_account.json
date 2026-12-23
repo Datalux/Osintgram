@@ -1,0 +1,5 @@
+{
+ "status": "client_error",
+ "error_code": "private_account",
+ "detail": "This account is private"
+}

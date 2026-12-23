@@ -1818,7 +1818,7 @@
   // up there, using the English docstring from /api/tools instead.
   const TOOL_META = {
     get_user_info: ["🧑", "Profile info", "Bio and bio links, follower/following/post counts, category, business/verified flags, public contact details and address."],
-    get_account_about: ["🪪", "Account info", "Instagram's \"About this account\": country of registration, creation month and how many times the username changed (HikerAPI only)."],
+    get_account_about: ["🪪", "Account info", "Instagram's \"About this account\": country of registration, creation month and how many times the username changed (not available on instagrapi)."],
     get_followers: ["👥", "Followers", "The target's followers (id, username, full name)."],
     audit_followers: ["🤖", "Bot & anomaly audit", "Audit followers to calculate audience authenticity indicator score and detect fake, bot, or inactive accounts."],
     get_tagged_posts: ["📸", "Tagged posts", "Full details of posts where the target was tagged: author, caption, photo/video, location, likes and co-tagged accounts."],
@@ -1842,7 +1842,7 @@
     get_user_propic: ["🖼️", "Profile picture", "URL of the profile picture at full resolution."],
     get_user_stories: ["🎬", "Stories", "URLs of the currently active stories, if any."],
     get_highlights: ["✨", "Story highlights", "The highlights pinned on the profile: title, count and cover."],
-    get_suggested_profiles: ["🫂", "Suggested profiles", "Accounts Instagram suggests as related to the target (HikerAPI only)."],
+    get_suggested_profiles: ["🫂", "Suggested profiles", "Accounts Instagram suggests as related to the target (not available on instagrapi)."],
     compare_with: ["🔀", "Compare profiles", "Connections in common with another account: shared followers and followings."],
     search_hashtag: ["#️⃣", "Hashtag search", "Posts published with a hashtag and who published them. Needs no target."],
     search_location: ["🌍", "Place search", "Posts published from a place and who published them. Needs no target."],
@@ -2000,7 +2000,12 @@
   };
 
   function renderKeyState() {
-    const { configured, preview, source, locked } = keyState;
+    const { configured, preview, source, locked, required } = keyState;
+    if (required === false) {  // the active backend doesn't use a HikerAPI key
+      keyChip.hidden = true;
+      keyPanel.hidden = true;
+      return;
+    }
     keyChip.hidden = false;
     keyChip.textContent = configured ? `Key ${preview || "set"}` : "No key";
     keyChip.classList.toggle("missing", !configured);

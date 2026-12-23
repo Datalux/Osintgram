@@ -1,0 +1,39 @@
+{
+ "status": "success",
+ "data": {
+  "comments": [
+   {
+    "pk": "3000000000000000059",
+    "user_id": 1000000060,
+    "text": "Sample text 23",
+    "created_at": 1788306480,
+    "user": {
+     "pk": 1000000060,
+     "id": "1000000060",
+     "username": "user31",
+     "full_name": "User31",
+     "is_private": false,
+     "is_verified": false,
+     "profile_pic_url": "https://cdn.test/user31.jpg"
+    }
+   },
+   {
+    "pk": "3000000000000000061",
+    "user_id": 1000000062,
+    "text": "Sample text 24",
+    "created_at": 1788278111,
+    "user": {
+     "pk": 1000000062,
+     "id": "1000000062",
+     "username": "user32",
+     "full_name": "User32",
+     "is_private": false,
+     "is_verified": false,
+     "profile_pic_url": "https://cdn.test/user32.jpg"
+    }
+   }
+  ],
+  "next_min_id": null,
+  "has_more": false
+ }
+}

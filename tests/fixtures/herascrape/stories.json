@@ -1,0 +1,88 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "id": "3000000000000000041_1000000001",
+    "pk": 3000000000000000041,
+    "code": "CmiJBr2LAAp",
+    "media_type": 2,
+    "product_type": "story",
+    "is_paid_partnership": false,
+    "taken_at": 1789553357,
+    "accessibility_caption": null,
+    "caption": null,
+    "user": {
+     "pk": 1000000001,
+     "id": "1000000001",
+     "username": "user1",
+     "full_name": "User1",
+     "is_private": false,
+     "is_verified": true,
+     "profile_pic_url": "https://cdn.test/user1.jpg"
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 640,
+       "height": 1136,
+       "url": "https://cdn.test/35.jpg"
+      },
+      {
+       "width": 480,
+       "height": 852,
+       "url": "https://cdn.test/36.jpg"
+      }
+     ]
+    },
+    "video_versions": [
+     {
+      "type": 101,
+      "width": 720,
+      "height": 1280,
+      "url": "https://cdn.test/37.mp4"
+     }
+    ]
+   },
+   {
+    "id": "3000000000000000042_1000000001",
+    "pk": 3000000000000000042,
+    "code": "CmiJBr2LAAq",
+    "media_type": 1,
+    "product_type": "story",
+    "is_paid_partnership": false,
+    "taken_at": 1789563342,
+    "accessibility_caption": null,
+    "caption": null,
+    "user": {
+     "pk": 1000000001,
+     "id": "1000000001",
+     "username": "user1",
+     "full_name": "User1",
+     "is_private": false,
+     "is_verified": true,
+     "profile_pic_url": "https://cdn.test/user1.jpg"
+    },
+    "coauthor_producers": [],
+    "image_versions2": {
+     "candidates": [
+      {
+       "width": 1206,
+       "height": 2144,
+       "url": "https://cdn.test/38.jpg"
+      },
+      {
+       "width": 480,
+       "height": 853,
+       "url": "https://cdn.test/39.jpg"
+      }
+     ]
+    },
+    "video_versions": null
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false
+ }
+}

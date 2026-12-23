@@ -1,0 +1,59 @@
+{
+ "status": "success",
+ "data": {
+  "pk": 1000000001,
+  "id": "1000000001",
+  "username": "user1",
+  "full_name": "User1",
+  "biography": "Sample text 2",
+  "follower_count": 104345994,
+  "following_count": 92,
+  "media_count": 5063,
+  "is_private": false,
+  "is_business": true,
+  "is_verified": true,
+  "hd_profile_pic_url_info": {
+   "width": 1080,
+   "height": 1080,
+   "url": "https://cdn.test/2.jpg"
+  },
+  "external_url": "https://example.com",
+  "public_email": "contact@example.com",
+  "contact_phone_number": "",
+  "public_phone_country_code": "",
+  "public_phone_number": "",
+  "business_contact_method": "CALL",
+  "address_street": "",
+  "city_name": "",
+  "zip": "",
+  "category": "",
+  "account_type": 2,
+  "is_memorialized": false,
+  "total_clips_count": 1,
+  "bio_links": [
+   {
+    "title": "Sample link",
+    "url": "https://example.com/link"
+   },
+   {
+    "title": "Sample link",
+    "url": "https://example.com/link"
+   },
+   {
+    "title": "Sample link",
+    "url": "https://example.com/link"
+   },
+   {
+    "title": "Sample link",
+    "url": "https://example.com/link"
+   },
+   {
+    "title": "Sample link",
+    "url": "https://example.com/link"
+   }
+  ],
+  "pronouns": [],
+  "has_anonymous_profile_picture": false,
+  "profile_pic_url": "https://cdn.test/user1.jpg"
+ }
+}

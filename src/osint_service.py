@@ -231,7 +231,7 @@ class _CountingApiProxy:
         self.on_call = None
         # Optional per-raw-call cache, set by the caller (src/web/app.py)
         # after construction - None/ttl<=0 means disabled. Keyed on
-        # (method_name, args, kwargs), so it's shared across every
+        # (client class, method_name, args, kwargs), so it's shared across every
         # OsintgramService/target built during the process lifetime: the
         # same user_by_id_v2(pk) lookup triggered by two different tools, or
         # even two different target accounts scanning overlapping follower
@@ -266,7 +266,8 @@ class _CountingApiProxy:
         def _counted(*args, **kwargs):
             cache_key = None
             if self.cache_store is not None and self.cache_ttl_seconds > 0:
-                cache_key = (name, args, tuple(sorted(kwargs.items())))
+                # Per backend: one backend's page cursors mean nothing to another.
+                cache_key = (type(self._wrapped).__name__, name, args, tuple(sorted(kwargs.items())))
                 cached = self.cache_store.get(cache_key)
                 if cached is not None and time.time() < cached[0]:
                     if self.on_call:
@@ -363,8 +364,8 @@ class OsintgramService:
         # `target` may be None: hashtag/place searches don't belong to any
         # account, and resolving one would cost a request for nothing. The
         # capabilities that do need a target call _require_target().
-        self.target = target
-        self.user = self._fetch_user(target) if target else {}
+        self.target = target.strip().lstrip("@") if target else target
+        self.user = self._fetch_user(self.target) if self.target else {}
         self.target_id = self.user.get("pk")
         self.is_private = bool(self.user.get("is_private"))
 
@@ -372,7 +373,7 @@ class OsintgramService:
     def backend_name(self) -> str:
         """Human-readable name of the backend behind self.api, for the web
         UI's verbose trace ("which API is being called")."""
-        return {"Client": "HikerAPI", "InstagrapiClient": "instagrapi"}.get(
+        return {"Client": "HikerAPI", "InstagrapiClient": "instagrapi", "HerascrapeClient": "herascrape"}.get(
             type(self._backend_client).__name__, type(self._backend_client).__name__
         )
 
@@ -384,6 +385,7 @@ class OsintgramService:
         return self.api.call_count
 
     def _fetch_user(self, username: str) -> dict:
+        username = username.strip().lstrip("@")
         try:
             data = self.api.user_by_username_v2(username)
         except Exception as e:
@@ -444,9 +446,16 @@ class OsintgramService:
             items = list(normalize_payload(result.get("response", {}).get(results_key, [])))
             collected_count += len(items)
             yield from items
+            self._warn_if_cut_short(result, collected_count)
             next_page_id = result.get("next_page_id")
             if not next_page_id:
                 return
+
+    def _warn_if_cut_short(self, result: dict, collected: int) -> None:
+        """An error body past the first page ends a list early: say so."""
+        if collected and result.get("error"):
+            self.partial_warning = (
+                f"Stopped early after {collected} items: {result['error']}. Results are partial / incomplete.")
 
     def _paginate(
         self, api_method, results_key: str, limit: Optional[int] = None, cursor_param: str = "page_id", user_id=None
@@ -475,6 +484,7 @@ class OsintgramService:
                     return data
                 raise HikerAPIError(str(e)) from e
             data.extend(result.get("response", {}).get("comments", []))
+            self._warn_if_cut_short(result, len(data))
             next_page_id = result.get("next_page_id")
             if limit is not None and len(data) >= limit:
                 return data[:limit]
@@ -1270,11 +1280,18 @@ class OsintgramService:
         was created / last updated. Reaches back long after normal stories
         expire."""
         self._require_public()
-        try:
-            data = self.api.user_highlights_v2(self.target_id)
-        except RequestLimitReachedError:
-            return []
-        tray = data.get("response", {}).get("tray") or []
+        tray = []
+        page_id = None
+        while True:
+            try:
+                data = self.api.user_highlights_v2(self.target_id, **({"page_id": page_id} if page_id else {}))
+            except RequestLimitReachedError:
+                break
+            tray.extend(data.get("response", {}).get("tray") or [])
+            self._warn_if_cut_short(data, len(tray))
+            page_id = data.get("next_page_id")
+            if not page_id:
+                break
         highlights = []
         for item in tray:
             cover = item.get("cover_media") or {}
@@ -1611,7 +1628,7 @@ def hiker_balance() -> Optional[dict]:
     when HikerAPI isn't the backend in use. /sys/balance is free (HikerAPI
     doesn't bill it); the hikerapi client has no method for it, hence its
     generic _request."""
-    if os.getenv("INSTAGRAM_BACKEND") == "instagrapi":
+    if os.getenv("INSTAGRAM_BACKEND") in ("instagrapi", "herascrape"):
         return None
     token = resolve_hiker_token()
     if not token:
@@ -1631,10 +1648,10 @@ def hiker_balance() -> Optional[dict]:
 def build_service(target: str, backend: Optional[str] = None) -> OsintgramService:
     """Construct an OsintgramService using the configured backend.
 
-    `backend` is "hikerapi", "instagrapi", or None to auto-select (also
-    overridable via the INSTAGRAM_BACKEND env var): prefer HikerAPI if a
-    token is configured, otherwise fall back to instagrapi if a saved
-    session exists.
+    `backend` is "hikerapi", "instagrapi", "herascrape", or None to
+    auto-select (also overridable via the INSTAGRAM_BACKEND env var): prefer
+    HikerAPI if a token is configured, otherwise fall back to instagrapi if a
+    saved session exists. herascrape is never auto-selected.
     """
     backend = backend or os.getenv("INSTAGRAM_BACKEND")
 
@@ -1673,4 +1690,9 @@ def build_service(target: str, backend: Optional[str] = None) -> OsintgramServic
         except InstagrapiBackendError as e:
             raise OsintServiceError(str(e)) from e
 
-    raise OsintServiceError(f"Unknown INSTAGRAM_BACKEND: {backend!r} (expected hikerapi or instagrapi)")
+    if backend == "herascrape":
+        from src.herascrape_backend import HerascrapeClient
+
+        return OsintgramService(target, HerascrapeClient.from_env())
+
+    raise OsintServiceError(f"Unknown INSTAGRAM_BACKEND: {backend!r} (expected hikerapi, instagrapi or herascrape)")

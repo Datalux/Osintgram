@@ -1,0 +1,49 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "pk": 1000000028,
+    "id": "1000000028",
+    "username": "user15",
+    "full_name": "User15",
+    "is_private": false,
+    "is_verified": true,
+    "has_anonymous_profile_picture": false,
+    "profile_pic_url": "https://cdn.test/user15.jpg"
+   },
+   {
+    "pk": 1000000029,
+    "id": "1000000029",
+    "username": "user16",
+    "full_name": "User16",
+    "is_private": false,
+    "is_verified": true,
+    "has_anonymous_profile_picture": false,
+    "profile_pic_url": "https://cdn.test/user16.jpg"
+   },
+   {
+    "pk": 1000000030,
+    "id": "1000000030",
+    "username": "user17",
+    "full_name": "User17",
+    "is_private": false,
+    "is_verified": true,
+    "has_anonymous_profile_picture": false,
+    "profile_pic_url": "https://cdn.test/user17.jpg"
+   },
+   {
+    "pk": 1000000031,
+    "id": "1000000031",
+    "username": "user18",
+    "full_name": "User18",
+    "is_private": false,
+    "is_verified": true,
+    "has_anonymous_profile_picture": false,
+    "profile_pic_url": "https://cdn.test/user18.jpg"
+   }
+  ],
+  "next_cursor": "following-cursor-2",
+  "has_more": true
+ }
+}

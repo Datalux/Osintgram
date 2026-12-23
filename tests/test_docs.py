@@ -13,7 +13,7 @@ import src.web.app as appmod
 from src.web.tools import tool_specs
 
 GUIDE = Path(__file__).resolve().parent.parent / "doc" / "web-ui.md"
-SOURCES = ["src/osint_service.py", "src/web/app.py", "src/instagrapi_backend.py"]
+SOURCES = ["src/osint_service.py", "src/web/app.py", "src/instagrapi_backend.py", "src/herascrape_backend.py"]
 
 
 @pytest.fixture(scope="module")

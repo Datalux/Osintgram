@@ -1,0 +1,37 @@
+{
+ "status": "success",
+ "data": {
+  "items": [
+   {
+    "id": "highlight:3000000000000000043",
+    "title": "Sample text 16",
+    "media_count": 8,
+    "cover_media": {
+     "cropped_image_version": {
+      "width": 150,
+      "height": 150,
+      "url": "https://cdn.test/40.jpg"
+     }
+    },
+    "created_at": 1788277194,
+    "latest_reel_media": 1788277619
+   },
+   {
+    "id": "highlight:3000000000000000044",
+    "title": "Sample text 17",
+    "media_count": 17,
+    "cover_media": {
+     "cropped_image_version": {
+      "width": 150,
+      "height": 150,
+      "url": "https://cdn.test/41.jpg"
+     }
+    },
+    "created_at": 1779701584,
+    "latest_reel_media": 1788277619
+   }
+  ],
+  "next_cursor": null,
+  "has_more": false
+ }
+}

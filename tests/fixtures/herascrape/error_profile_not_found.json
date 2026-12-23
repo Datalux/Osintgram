@@ -1,0 +1,5 @@
+{
+ "status": "client_error",
+ "error_code": "profile_not_found",
+ "detail": "Profile not found or unavailable"
+}
